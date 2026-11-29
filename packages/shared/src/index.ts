@@ -33,7 +33,7 @@ export const CYBERSECURITY_CATEGORIES = [
   'threat-intelligence',
 ] as const;
 
-export type CybersecurityCategory = typeof CYBERSECURITY_CATEGORIES[number];
+export type CybersecurityCategory = typeof CYBERSECURITY_CATEGORIES[number] | 'java';
 
 export interface CategoryInfo {
   id: CybersecurityCategory;
@@ -183,6 +183,13 @@ export const CATEGORY_DETAILS: Record<CybersecurityCategory, CategoryInfo> = {
     description: 'MITRE ATT&CK, Cyber Kill Chain, IOC ingestion, and threat actor profiling.',
     level: 'ADVANCED',
     iconName: 'Compass',
+  },
+  'java': {
+    id: 'java',
+    name: 'Java',
+    description: 'Core Java syntax, OOP, Collections, Concurrency, DSA, ADSA, and Enterprise Security.',
+    level: 'BEGINNER',
+    iconName: 'Code',
   },
 };
 

@@ -442,4 +442,56 @@ export const catalogCourses: CatalogCourse[] = [
       { title: 'Attribution & Intelligence Sharing', lessons: ['The Diamond Model of Intrusion Analysis', 'Threat Actor Group Profiling (APTs)', 'STIX 2.1 & TAXII Feed Ingestion'] },
     ],
   },
+  {
+    id: 'course-java',
+    title: 'Java Masterclass: Core, DSA, Advanced DSA & Enterprise Security',
+    slug: 'java',
+    category: 'java',
+    difficulty: 'BEGINNER',
+    duration: '10 hours',
+    xpReward: 650,
+    description: 'Master complete Java from ground up: JVM internals, OOP, Collections, Concurrency, Linear & Non-linear DSA, Advanced DSA (DP, Dijkstra, Trie, DSU, Segment Trees), and Enterprise Java Security (Deserialization gadgets, Log4Shell, secure memory zeroing).',
+    prerequisites: ['Basic logical thinking', 'No prior programming experience required'],
+    learningObjectives: [
+      'Understand JVM bytecode execution, JIT HotSpot compilation, ClassLoader hierarchy, and GC algorithms',
+      'Master OOP pillars, interfaces, abstract classes, immutable records, and the Java Collections Framework (JCF)',
+      'Implement core and advanced Data Structures: Arrays, Strings, Linked Lists, Stacks, Queues, Trees, Graphs, Tries, DSU, and Segment Trees',
+      'Solve algorithmic problems using BFS/DFS, Dynamic Programming, Dijkstra, Bellman-Ford, and Two-Pointer patterns',
+      'Defend enterprise Java applications against Insecure Deserialization (CWE-502), JNDI/Log4Shell injection, and memory leaks',
+    ],
+    modules: [
+      {
+        title: 'Core Java & Virtual Machine Internals',
+        lessons: [
+          'Java Architecture, JVM Internals & Memory Model',
+          'Core Java Syntax, Types & Object-Oriented Programming (OOP)',
+          'Java Collections Framework (JCF) & HashMap Internals',
+          'Java Multithreading, Concurrency & ThreadPools',
+        ],
+      },
+      {
+        title: 'Data Structures & Algorithmic Foundations (DSA)',
+        lessons: [
+          'Linear Data Structures: Arrays, Dynamic Sizing & Strings',
+          'Linked Lists: Singly, Doubly & Two-Pointer Patterns',
+          'Stacks, Queues, Monotonic Stacks & Deques',
+          'Trees & Binary Search Trees (BST): Traversal & Properties',
+          'Graph Algorithms: Representation, BFS & DFS Traversals',
+        ],
+      },
+      {
+        title: 'Advanced Data Structures & Algorithms (ADSA)',
+        lessons: [
+          'Dynamic Programming & Shortest Paths (Dijkstra & Bellman-Ford)',
+          'Advanced Data Structures: Trie, Disjoint Set Union (DSU) & Segment Trees',
+        ],
+      },
+      {
+        title: 'Enterprise Java Security & Secure Coding',
+        lessons: [
+          'Java Enterprise Security, Deserialization Gadgets & Secure Coding',
+        ],
+      },
+    ],
+  },
 ]

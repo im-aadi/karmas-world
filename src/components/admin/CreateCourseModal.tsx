@@ -150,6 +150,7 @@ export function CreateCourseModal({
                       {CATEGORY_DETAILS[catId]?.name || catId}
                     </option>
                   ))}
+                  <option value="java">{CATEGORY_DETAILS['java']?.name || 'Java'}</option>
                 </select>
               </div>
             </div>

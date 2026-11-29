@@ -61,6 +61,7 @@ export function CourseCatalog({ onStartCourse }: Props) {
     { id: 'soc-operations', label: 'SOC' },
     { id: 'incident-response', label: 'IR' },
     { id: 'threat-intelligence', label: 'Threat Intel' },
+    { id: 'java', label: 'Java' },
   ]
 
   return (
@@ -127,12 +128,13 @@ export function CourseCatalog({ onStartCourse }: Props) {
                 onChange={(e) => setSelectedCategory(e.target.value)}
                 className="filter-select"
               >
-                <option value="ALL">All 20 Categories</option>
+                <option value="ALL">All Categories</option>
                 {CYBERSECURITY_CATEGORIES.map((catKey) => (
                   <option key={catKey} value={catKey}>
                     {CATEGORY_DETAILS[catKey]?.name ?? catKey}
                   </option>
                 ))}
+                <option value="java">{CATEGORY_DETAILS['java']?.name ?? 'Java'}</option>
               </select>
             </div>
           </div>

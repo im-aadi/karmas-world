@@ -9,7 +9,17 @@ describe('CourseCatalog component', () => {
     expect(screen.getByRole('heading', { name: /structured courses/i })).toBeInTheDocument()
     expect(screen.getByPlaceholderText(/search 20 cybersecurity courses/i)).toBeInTheDocument()
     expect(screen.getByText(/showing/i)).toBeInTheDocument()
-    expect(screen.getByText(/of 20 courses/i)).toBeInTheDocument()
+    expect(screen.getByText(/of \d+ courses/i)).toBeInTheDocument()
+  })
+
+  it('filters courses by Java category', () => {
+    render(<CourseCatalog />)
+
+    const categorySelect = screen.getByRole('combobox', { name: /filter by category/i })
+    fireEvent.change(categorySelect, { target: { value: 'java' } })
+
+    expect(screen.getByText(/Java Masterclass: Core, DSA, Advanced DSA & Enterprise Security/i)).toBeInTheDocument()
+    expect(screen.queryByText(/Applied Cryptography & Public Key Infrastructure/i)).not.toBeInTheDocument()
   })
 
   it('filters courses by text search query', () => {

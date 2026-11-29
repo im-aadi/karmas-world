@@ -6777,6 +6777,15 @@ html {
   display: none !important;
   width: 0 !important;
   height: 0 !important;
+  background: transparent !important;
+}
+.ai-preset-chips::-webkit-scrollbar-thumb {
+  display: none !important;
+  background: transparent !important;
+}
+.ai-preset-chips::-webkit-scrollbar-track {
+  display: none !important;
+  background: transparent !important;
 }
 
 .ai-messages-scroll {

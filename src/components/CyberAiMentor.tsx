@@ -176,7 +176,7 @@ export function CyberAiMentor({ currentView = 'home' }: CyberAiMentorProps) {
     {
       id: 'msg-init',
       sender: 'assistant',
-      text: `Greetings! I am **Karma AI Mentor**, your interactive cybersecurity tutor. 
+      text: `Greetings! I am **Karma AI Anima**, your interactive cybersecurity tutor. 
 
 I'm here to help you break down complex network packets, reverse engineering puzzles, OWASP web vulnerabilities, and career interview prep. What would you like to explore?`,
       timestamp: 'Just now',
@@ -262,7 +262,7 @@ I'm here to help you break down complex network packets, reverse engineering puz
             cursor: 'pointer',
             transition: 'all 0.25s ease'
           }}
-          aria-label="Open AI Cybersecurity Mentor"
+          aria-label="Open Karma AI Anima"
         >
           <div style={{ position: 'relative' }}>
             <Bot size={20} />
@@ -280,7 +280,7 @@ I'm here to help you break down complex network packets, reverse engineering puz
             />
           </div>
           <span style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '0.02em' }}>
-            AI Cyber Mentor
+            Karma Anima
           </span>
           <span
             style={{
@@ -291,7 +291,7 @@ I'm here to help you break down complex network packets, reverse engineering puz
               color: '#ffffff'
             }}
           >
-            Live Copilot
+            Live Anima
           </span>
         </button>
       )}
@@ -342,7 +342,7 @@ I'm here to help you break down complex network packets, reverse engineering puz
               </div>
               <div>
                 <strong style={{ fontSize: '13px', color: '#f8fafc', display: 'block', lineHeight: 1.2 }}>
-                  Karma AI Copilot
+                  Karma AI Anima
                 </strong>
                 <span style={{ fontSize: '10px', color: '#10b981', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                   <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981', display: 'inline-block' }} /> Online & Context-Aware
@@ -363,7 +363,7 @@ I'm here to help you break down complex network packets, reverse engineering puz
                 type="button"
                 onClick={() => setIsOpen(false)}
                 style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: '4px' }}
-                title="Close mentor"
+                title="Close Anima"
               >
                 <X size={16} />
               </button>
@@ -516,7 +516,7 @@ I'm here to help you break down complex network packets, reverse engineering puz
                 }}
               >
                 <Sparkles size={13} />
-                <span>Karma Copilot is analyzing security principles...</span>
+                <span>Karma Anima is analyzing security principles...</span>
               </div>
             )}
             <div ref={chatEndRef} />

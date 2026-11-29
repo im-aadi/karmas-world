@@ -65,9 +65,9 @@ describe('Community Roadmap Completed Features Verification', () => {
 
   it('renders CyberAiMentor and handles user interactions and scroll buttons', () => {
     render(<CyberAiMentor currentView="visualizers" />)
-    const openBtn = screen.getByLabelText('Open AI Cybersecurity Mentor')
+    const openBtn = screen.getByLabelText('Open Karma AI Anima')
     fireEvent.click(openBtn)
-    expect(screen.getByText('Karma AI Copilot')).toBeDefined()
+    expect(screen.getByText('Karma AI Anima')).toBeDefined()
     expect(screen.getByPlaceholderText(/Ask anything about security/i)).toBeDefined()
 
     // Test scroll buttons

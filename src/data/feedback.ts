@@ -98,13 +98,13 @@ export const defaultRoadmapItems: RoadmapItem[] = [
   },
   {
     id: 'rd-08',
-    title: 'In-Browser AI Cyber Mentor & Socratic Copilot',
+    title: 'In-Browser AI Cyber Mentor & Socratic Anima',
     category: 'feature',
-    description: 'Context-aware interactive AI assistant providing step-by-step guidance, command breakdowns, and Socratic hints.',
+    description: 'Context-aware interactive AI assistant (Karma Anima) providing step-by-step guidance, command breakdowns, and Socratic hints.',
     status: 'Completed',
     votes: 0,
     link: '#home',
-    linkText: 'Open Copilot ↗'
+    linkText: 'Open Anima ↗'
   },
   {
     id: 'rd-09',

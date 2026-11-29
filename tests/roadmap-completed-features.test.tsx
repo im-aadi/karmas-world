@@ -79,14 +79,30 @@ describe('Community Roadmap Completed Features Verification', () => {
     fireEvent.click(scrollLeftBtn)
   })
 
-  it('renders CareerInterviewHub and navigates role roadmaps and questions', () => {
+  it('renders CareerInterviewHub and navigates role roadmaps, 20 questions, and checklist', () => {
     render(<CareerInterviewHub />)
     expect(screen.getByRole('heading', { level: 2, name: /Land Your Dream Job/i })).toBeDefined()
+    expect(screen.getByText(/Technical Interview Simulator \(20\)/i)).toBeDefined()
     expect(screen.getByText(/Career Role Roadmaps & Salaries/i)).toBeDefined()
+
+    // Test Quick-Fire Question button
+    const quickFireBtn = screen.getByText(/Quick-Fire Question/i)
+    fireEvent.click(quickFireBtn)
 
     // Switch to Career Roles tab
     const rolesBtn = screen.getByText(/Career Role Roadmaps & Salaries/i)
     fireEvent.click(rolesBtn)
     expect(screen.getByText(/SOC Analyst \(Tier 1 & Tier 2\)/i)).toBeDefined()
+    expect(screen.getByText(/Junior \(0 – 2 Years Experience\)/i)).toBeDefined()
+
+    // Switch to Resume & Portfolio Checklist tab
+    const checklistBtn = screen.getByText(/Resume & Portfolio Playbook/i)
+    fireEvent.click(checklistBtn)
+    expect(screen.getByText(/Interactive Candidate Readiness Tracker/i)).toBeDefined()
+    expect(screen.getByText(/Virtual Home Lab Installed & Networked/i)).toBeDefined()
+
+    // Toggle checklist item
+    const checkItem = screen.getByText(/Virtual Home Lab Installed & Networked/i)
+    fireEvent.click(checkItem)
   })
 })

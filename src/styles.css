@@ -6758,6 +6758,78 @@ html {
   }
 }
 
+/* ========================================================================= */
+/* Cyber AI Mentor Widget & Scrollbar Optimization */
+/* ========================================================================= */
+.ai-preset-chips {
+  background: #060a0f;
+  padding: 8px 12px;
+  border-bottom: 1px solid #141f2b;
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.ai-preset-chips::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.ai-messages-scroll {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  scrollbar-width: thin;
+  scrollbar-color: #1f2f42 transparent;
+}
+.ai-messages-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.ai-messages-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ai-messages-scroll::-webkit-scrollbar-thumb {
+  background: #1f2f42;
+  border-radius: 4px;
+}
+.ai-messages-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--mint);
+}
+
+.ai-code-block {
+  margin: 8px 0 0;
+  padding: 8px;
+  background: #04070b;
+  border-radius: 4px;
+  font-size: 10px;
+  font-family: var(--mono);
+  color: var(--mint);
+  overflow-x: auto;
+  white-space: pre;
+  scrollbar-width: thin;
+  scrollbar-color: #1f2f42 transparent;
+}
+.ai-code-block::-webkit-scrollbar {
+  height: 4px;
+}
+.ai-code-block::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ai-code-block::-webkit-scrollbar-thumb {
+  background: #1f2f42;
+  border-radius: 4px;
+}
+
+
 
 
 

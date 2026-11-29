@@ -362,14 +362,10 @@ I'm here to help you break down complex network packets, reverse engineering puz
 
           {/* Quick Preset Questions Bar */}
           <div
+            className="ai-preset-chips"
             style={{
-              background: '#060a0f',
-              padding: '8px 12px',
-              borderBottom: '1px solid #141f2b',
-              overflowX: 'auto',
-              display: 'flex',
-              gap: '6px',
-              whiteSpace: 'nowrap'
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none'
             }}
           >
             {PRESET_QUESTIONS.map((pq) => (
@@ -394,18 +390,7 @@ I'm here to help you break down complex network packets, reverse engineering puz
           </div>
 
           {/* Chat Messages List */}
-          <div
-            style={{
-              flex: 1,
-              padding: '14px',
-              overflowY: 'auto',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px',
-              fontSize: '12px',
-              lineHeight: '1.6'
-            }}
-          >
+          <div className="ai-messages-scroll">
             {messages.map((m) => {
               const isUser = m.sender === 'user'
               return (
@@ -431,19 +416,7 @@ I'm here to help you break down complex network packets, reverse engineering puz
                   >
                     {m.text}
                     {m.codeSnippet && (
-                      <pre
-                        style={{
-                          margin: '8px 0 0',
-                          padding: '8px',
-                          background: '#04070b',
-                          borderRadius: '4px',
-                          fontSize: '10px',
-                          fontFamily: 'var(--mono)',
-                          color: 'var(--mint)',
-                          overflowX: 'auto',
-                          whiteSpace: 'pre'
-                        }}
-                      >
+                      <pre className="ai-code-block">
                         {m.codeSnippet}
                       </pre>
                     )}

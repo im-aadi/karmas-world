@@ -31,6 +31,17 @@ export function CyberGames() {
   return <section id="games" className="games-section">
     <div className="wrap">
       <div className="academy-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> PHASE 03 / PLAY TO LEARN</div><h2>Good instincts<br /><span>are built by practice.</span></h2></div><p>Short, self-contained games turn security ideas into decisions you can remember. Every scenario here is fictional and safe to explore.</p></div>
+
+      <div style={{ background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.12), rgba(56, 189, 248, 0.12))', border: '1px solid #1e2c3d', borderRadius: '8px', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', marginBottom: '24px' }}>
+        <div>
+          <span style={{ fontSize: '10px', textTransform: 'uppercase', color: 'var(--mint)', fontWeight: 700, letterSpacing: '0.05em' }}>FEATURED ARENA / BATTLEGROUND</span>
+          <h3 style={{ margin: '4px 0 2px', fontSize: '18px', color: '#f8fafc' }}>⚔️ Live Multiplayer Red vs Blue CTF Arena</h3>
+          <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8' }}>Timed team cyber battles, live territory defense, and flag captures.</p>
+        </div>
+        <a href="#arena" className="button-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', padding: '8px 18px', textDecoration: 'none' }}>
+          Enter Battle Arena <ArrowRight size={14} />
+        </a>
+      </div>
       {game && question ? <div className="game-room">
         <button className="back-to-courses" onClick={back}><ArrowLeft size={15} /> All games</button>
         {finished ? <div className="game-finished animate-course-enter"><span className="finish-icon"><ShieldCheck size={29} /></span><div className="eyebrow">ROUND COMPLETE</div><h3>{game.title}</h3><p>You got <strong>{score} of {game.questions.length}</strong> right. Every choice is a chance to build a better habit.</p><div className="finish-actions"><button className="button-primary" onClick={() => start(game.id)}><RotateCcw size={15} /> Play again</button><button className="next-lesson" onClick={back}>Choose another game <ArrowRight size={15} /></button></div></div> : <div key={round} className="game-play animate-lesson-slide">

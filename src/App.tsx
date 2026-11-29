@@ -18,6 +18,7 @@ import { InteractiveVisualizersSection } from './components/visualizers/Interact
 import { QuizCatalog } from './components/quizzes/QuizCatalog'
 import { LearningAcademy } from './components/LearningAcademy'
 import { CyberGames } from './components/CyberGames'
+import { RedVsBlueCtfArena } from './components/games/RedVsBlueCtfArena'
 import { PracticeLab } from './components/PracticeLab'
 import { StudentDashboard } from './components/StudentDashboard'
 import { CommunityCorner } from './components/CommunityCorner'
@@ -34,6 +35,7 @@ function parseHash(hash: string): string {
   if (raw === 'courses') return 'catalog'
   if (raw === 'learn') return 'academy'
   if (raw === 'brief' || raw === 'news') return 'updates'
+  if (raw === 'ctf' || raw === 'battleground') return 'arena'
   return raw
 }
 
@@ -183,7 +185,7 @@ function App() {
           </a>
           <span>/</span>
           <span style={{ textTransform: 'capitalize', color: '#eef2f0', fontWeight: 600 }}>
-            {currentView === 'catalog' ? 'Courses & Pathways' : currentView === 'dashboard' ? 'My Progress & Certifications' : currentView === 'academy' ? 'Learning Academy' : currentView === 'updates' ? 'Security Brief' : currentView}
+            {currentView === 'catalog' ? 'Courses & Pathways' : currentView === 'dashboard' ? 'My Progress & Certifications' : currentView === 'academy' ? 'Learning Academy' : currentView === 'updates' ? 'Security Brief' : currentView === 'arena' ? 'Red vs Blue CTF Arena' : currentView}
           </span>
         </div>
       )}
@@ -247,6 +249,10 @@ function App() {
 
       {currentView === 'games' && (
         <CyberGames />
+      )}
+
+      {currentView === 'arena' && (
+        <RedVsBlueCtfArena />
       )}
 
       {currentView === 'practice' && (

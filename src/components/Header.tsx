@@ -14,6 +14,7 @@ import {
   Newspaper,
   Shield,
   ShieldAlert,
+  Swords,
   TrendingUp,
   X,
 } from 'lucide-react'
@@ -32,6 +33,7 @@ const exploreLinks = [
   { label: 'Learn Academy', href: '#academy', viewKey: 'academy', icon: GraduationCap, desc: 'Curriculum & structured lessons' },
   { label: 'Cyber Glossary', href: '#glossary', viewKey: 'glossary', icon: BookOpen, desc: '100+ cybersecurity terms & concepts' },
   { label: 'Arcade Games', href: '#games', viewKey: 'games', icon: Gamepad2, desc: 'Interactive defense minigames' },
+  { label: 'Red vs Blue CTF', href: '#arena', viewKey: 'arena', icon: Swords, desc: 'Timed multiplayer cyber range' },
   { label: 'My Progress', href: '#dashboard', viewKey: 'dashboard', icon: TrendingUp, desc: 'Tracker, stats & completion records' },
   { label: 'Security Briefs', href: '#updates', viewKey: 'updates', icon: Newspaper, desc: 'Threat advisories & patch updates' },
   { label: 'Community Hub', href: '#community', viewKey: 'community', icon: MessageSquare, desc: 'Discussion forums & peer knowledge' },

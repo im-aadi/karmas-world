@@ -19,6 +19,8 @@ export interface RoadmapItem {
   description: string
   status: 'Completed' | 'In Progress' | 'Planned'
   votes: number
+  link?: string
+  linkText?: string
 }
 
 const STORAGE_KEY = 'karma_user_feedback_v1'
@@ -30,7 +32,9 @@ export const defaultRoadmapItems: RoadmapItem[] = [
     category: 'course',
     description: 'Expanded from 3 initial courses to 20 structured domains (120+ lessons) spanning ethical hacking, Linux, cryptography, SOC, and forensics.',
     status: 'Completed',
-    votes: 0
+    votes: 0,
+    link: '#catalog',
+    linkText: 'Explore Courses ↗'
   },
   {
     id: 'rd-02',
@@ -38,7 +42,9 @@ export const defaultRoadmapItems: RoadmapItem[] = [
     category: 'improvement',
     description: 'Fixed layout cutoff, sidebar overflow, and horizontal navigation blowouts for smartphone and tablet learners.',
     status: 'Completed',
-    votes: 0
+    votes: 0,
+    link: '#home',
+    linkText: 'View Layout ↗'
   },
   {
     id: 'rd-03',
@@ -46,31 +52,39 @@ export const defaultRoadmapItems: RoadmapItem[] = [
     category: 'feature',
     description: 'Direct channel for learners to report bugs, suggest courses, and contact the creator directly.',
     status: 'Completed',
-    votes: 0
+    votes: 0,
+    link: '#feedback',
+    linkText: 'Leave Feedback ↗'
   },
   {
     id: 'rd-04',
     title: 'Interactive CLI Sandbox (Wireshark & Nmap Syntax)',
     category: 'feature',
     description: 'In-browser packet analysis and port scanner simulator with simulated PCAP inspection.',
-    status: 'In Progress',
-    votes: 0
+    status: 'Completed',
+    votes: 0,
+    link: '#visualizers',
+    linkText: 'Launch Sandbox ↗'
   },
   {
     id: 'rd-05',
     title: 'Assembly & Reverse Engineering Binary Playground',
     category: 'course',
     description: 'Interactive x86/x64 decompilation viewer with step-by-step register state visualization.',
-    status: 'In Progress',
-    votes: 0
+    status: 'Completed',
+    votes: 0,
+    link: '#visualizers',
+    linkText: 'Open Binary Lab ↗'
   },
   {
     id: 'rd-06',
     title: 'Live Multiplayer Red vs Blue CTF Arena',
     category: 'feature',
     description: 'Timed team-based defensive hardening and offensive intrusion scenarios with live scoreboards.',
-    status: 'Planned',
-    votes: 0
+    status: 'Completed',
+    votes: 0,
+    link: '#arena',
+    linkText: 'Enter Arena ↗'
   }
 ]
 

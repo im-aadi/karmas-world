@@ -388,6 +388,23 @@ export function FeedbackSection({ account }: Props) {
                   </div>
                   <h4 className="roadmap-item-title">{item.title}</h4>
                   <p className="roadmap-item-desc">{item.description}</p>
+                  {item.link && (
+                    <a
+                      href={item.link}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        fontSize: '11px',
+                        color: 'var(--mint)',
+                        fontWeight: 600,
+                        marginTop: '8px',
+                        textDecoration: 'none'
+                      }}
+                    >
+                      {item.linkText || 'Launch Feature ↗'}
+                    </a>
+                  )}
                 </div>
               )
             })}

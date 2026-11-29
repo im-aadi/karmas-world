@@ -6,6 +6,8 @@ import {
   Lock,
   Mail,
   Code2,
+  Terminal,
+  Cpu,
 } from 'lucide-react'
 import { OsiVisualizer } from './OsiVisualizer'
 import { NetworkTopologyBuilder } from './NetworkTopologyBuilder'
@@ -13,6 +15,8 @@ import { CryptoCipherVisualizer } from './CryptoCipherVisualizer'
 import { PasswordEntropyChecker } from './PasswordEntropyChecker'
 import { PhishingEmailInspector } from './PhishingEmailInspector'
 import { SecurityCodeSandbox } from './SecurityCodeSandbox'
+import { PcapNmapCliSandbox } from './PcapNmapCliSandbox'
+import { AssemblyReverseEngineeringPlayground } from './AssemblyReverseEngineeringPlayground'
 
 export type VisualizerTab =
   | 'OSI_PROTOCOLS'
@@ -21,6 +25,8 @@ export type VisualizerTab =
   | 'PASSWORD_ENTROPY'
   | 'PHISHING_INSPECTOR'
   | 'CODE_SANDBOX'
+  | 'PCAP_NMAP_CLI'
+  | 'ASSEMBLY_REVERSE'
 
 export function InteractiveVisualizersSection() {
   const [activeTab, setActiveTab] = useState<VisualizerTab>('OSI_PROTOCOLS')
@@ -122,6 +128,32 @@ export function InteractiveVisualizersSection() {
               <span>Python Automation Sandbox</span>
             </div>
           </button>
+
+          <button
+            role="tab"
+            aria-selected={activeTab === 'PCAP_NMAP_CLI'}
+            className={`vis-nav-btn ${activeTab === 'PCAP_NMAP_CLI' ? 'active' : ''}`}
+            onClick={() => setActiveTab('PCAP_NMAP_CLI')}
+          >
+            <Terminal size={16} />
+            <div className="btn-text">
+              <strong>Nmap & Wireshark</strong>
+              <span>Packet & Port Recon CLI</span>
+            </div>
+          </button>
+
+          <button
+            role="tab"
+            aria-selected={activeTab === 'ASSEMBLY_REVERSE'}
+            className={`vis-nav-btn ${activeTab === 'ASSEMBLY_REVERSE' ? 'active' : ''}`}
+            onClick={() => setActiveTab('ASSEMBLY_REVERSE')}
+          >
+            <Cpu size={16} />
+            <div className="btn-text">
+              <strong>Assembly Binary Lab</strong>
+              <span>x86 Decompiler & Patching</span>
+            </div>
+          </button>
         </div>
 
         {/* Active Visualizer Panel */}
@@ -132,6 +164,8 @@ export function InteractiveVisualizersSection() {
           {activeTab === 'PASSWORD_ENTROPY' && <PasswordEntropyChecker />}
           {activeTab === 'PHISHING_INSPECTOR' && <PhishingEmailInspector />}
           {activeTab === 'CODE_SANDBOX' && <SecurityCodeSandbox />}
+          {activeTab === 'PCAP_NMAP_CLI' && <PcapNmapCliSandbox />}
+          {activeTab === 'ASSEMBLY_REVERSE' && <AssemblyReverseEngineeringPlayground />}
         </div>
       </div>
     </section>

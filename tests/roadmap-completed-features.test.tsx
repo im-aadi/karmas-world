@@ -63,12 +63,20 @@ describe('Community Roadmap Completed Features Verification', () => {
     expect(screen.getByText(/SECURE CODE \(Patch Active\)/i)).toBeDefined()
   })
 
-  it('renders CyberAiMentor and handles user interactions', () => {
+  it('renders CyberAiMentor and handles user interactions and scroll buttons', () => {
     render(<CyberAiMentor currentView="visualizers" />)
     const openBtn = screen.getByLabelText('Open AI Cybersecurity Mentor')
     fireEvent.click(openBtn)
     expect(screen.getByText('Karma AI Copilot')).toBeDefined()
     expect(screen.getByPlaceholderText(/Ask anything about security/i)).toBeDefined()
+
+    // Test scroll buttons
+    const scrollRightBtn = screen.getByLabelText('Scroll presets right')
+    const scrollLeftBtn = screen.getByLabelText('Scroll presets left')
+    expect(scrollRightBtn).toBeDefined()
+    expect(scrollLeftBtn).toBeDefined()
+    fireEvent.click(scrollRightBtn)
+    fireEvent.click(scrollLeftBtn)
   })
 
   it('renders CareerInterviewHub and navigates role roadmaps and questions', () => {

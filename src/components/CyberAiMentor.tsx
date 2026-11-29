@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from 'react'
 import {
   Bot,
+  ChevronLeft,
+  ChevronRight,
   X,
   Send,
   Sparkles,
@@ -183,6 +185,14 @@ I'm here to help you break down complex network packets, reverse engineering puz
   ])
 
   const chatEndRef = useRef<HTMLDivElement>(null)
+  const chipsRef = useRef<HTMLDivElement>(null)
+
+  const handleScrollChips = (direction: 'left' | 'right') => {
+    if (chipsRef.current) {
+      const amount = direction === 'left' ? -150 : 150
+      chipsRef.current.scrollBy?.({ left: amount, behavior: 'smooth' })
+    }
+  }
 
   useEffect(() => {
     if (isOpen) {
@@ -360,33 +370,88 @@ I'm here to help you break down complex network packets, reverse engineering puz
             </div>
           </div>
 
-          {/* Quick Preset Questions Bar */}
+          {/* Quick Preset Questions Bar with Scroll Buttons */}
           <div
-            className="ai-preset-chips"
             style={{
-              scrollbarWidth: 'none',
-              msOverflowStyle: 'none'
+              background: '#060a0f',
+              borderBottom: '1px solid #141f2b',
+              display: 'flex',
+              alignItems: 'center',
+              position: 'relative'
             }}
           >
-            {PRESET_QUESTIONS.map((pq) => (
-              <button
-                key={pq.label}
-                type="button"
-                onClick={() => handleSendMessage(pq.query)}
-                style={{
-                  background: '#0d1520',
-                  border: '1px solid #1a2736',
-                  color: '#94a3b8',
-                  padding: '3px 8px',
-                  borderRadius: '12px',
-                  fontSize: '10px',
-                  cursor: 'pointer',
-                  flexShrink: 0
-                }}
-              >
-                {pq.label}
-              </button>
-            ))}
+            <button
+              type="button"
+              onClick={() => handleScrollChips('left')}
+              style={{
+                background: 'linear-gradient(90deg, #090f17 80%, transparent)',
+                border: 'none',
+                color: '#8fa0b0',
+                padding: '6px 8px',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                zIndex: 2,
+                height: '100%'
+              }}
+              aria-label="Scroll presets left"
+              title="Scroll left"
+            >
+              <ChevronLeft size={14} />
+            </button>
+
+            <div
+              ref={chipsRef}
+              className="ai-preset-chips"
+              style={{
+                flex: 1,
+                padding: '8px 4px',
+                scrollbarWidth: 'none',
+                msOverflowStyle: 'none'
+              }}
+            >
+              {PRESET_QUESTIONS.map((pq) => (
+                <button
+                  key={pq.label}
+                  type="button"
+                  onClick={() => handleSendMessage(pq.query)}
+                  style={{
+                    background: '#0d1520',
+                    border: '1px solid #1a2736',
+                    color: '#94a3b8',
+                    padding: '3px 8px',
+                    borderRadius: '12px',
+                    fontSize: '10px',
+                    cursor: 'pointer',
+                    flexShrink: 0
+                  }}
+                >
+                  {pq.label}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleScrollChips('right')}
+              style={{
+                background: 'linear-gradient(270deg, #090f17 80%, transparent)',
+                border: 'none',
+                color: '#8fa0b0',
+                padding: '6px 8px',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                zIndex: 2,
+                height: '100%'
+              }}
+              aria-label="Scroll presets right"
+              title="Scroll right"
+            >
+              <ChevronRight size={14} />
+            </button>
           </div>
 
           {/* Chat Messages List */}

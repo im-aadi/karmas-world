@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto'
 import express from 'express'
 import cors from 'cors'
 import helmet from 'helmet'
@@ -105,6 +106,13 @@ export function createApp(prisma: PrismaClient, config: AppConfig, mailer: Accou
     legacyHeaders: false,
     message: { error: 'Too many requests from this client. Please slow down.' },
   })
+  const feedbackLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: config.NODE_ENV === 'test' ? 10000 : 15,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    message: { error: 'Too many feedback submissions. Please wait before submitting again.' },
+  })
   app.use('/api', apiLimiter)
   let resolvedStore = sessionStore
   if (!resolvedStore) {
@@ -149,12 +157,19 @@ export function createApp(prisma: PrismaClient, config: AppConfig, mailer: Accou
   app.use('/api', labsRouter(prisma))
   app.use('/api/gamification', gamificationRouter(prisma))
   app.use('/api/quizzes', quizzesRouter(prisma))
-  app.post('/api/feedback', (req, res) => {
+  app.post('/api/feedback', feedbackLimiter, (req, res) => {
+    const origin = req.get('origin')
+    if (origin && !isAllowedOrigin(origin)) {
+      return res.status(403).json({ error: 'Request origin is not allowed.' })
+    }
     const { message } = req.body ?? {}
     if (!message || typeof message !== 'string' || message.trim().length === 0) {
       return res.status(400).json({ error: 'Feedback message is required.' })
     }
-    const ticketId = `KW-FB-${Math.random().toString(36).substring(2, 8).toUpperCase()}`
+    if (message.length > 2000) {
+      return res.status(400).json({ error: 'Feedback message cannot exceed 2000 characters.' })
+    }
+    const ticketId = `KW-FB-${randomBytes(3).toString('hex').toUpperCase()}`
     return res.json({
       status: 'ok',
       ticketId,

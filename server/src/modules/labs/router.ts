@@ -15,6 +15,13 @@ function sha256(text: string): string {
   return crypto.createHash('sha256').update(text.trim()).digest('hex')
 }
 
+function timingSafeHashMatch(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, 'utf8')
+  const bufB = Buffer.from(b, 'utf8')
+  if (bufA.length !== bufB.length) return false
+  return crypto.timingSafeEqual(bufA, bufB)
+}
+
 export function labsRouter(prisma: PrismaClient) {
   const router = Router()
   const flagVerifyLimiter = rateLimit({
@@ -266,9 +273,9 @@ export function labsRouter(prisma: PrismaClient) {
       const task = lab.tasks.find((t) => t.id === taskId)
       if (!task) return res.status(404).json({ error: 'Task not found in this lab.' })
 
-      // Check flag hash
+      // Check flag hash using constant-time comparison to prevent timing side-channel attacks
       const submittedHash = sha256(flag)
-      if (submittedHash !== task.flagHash) {
+      if (!timingSafeHashMatch(submittedHash, task.flagHash)) {
         return res.status(200).json({
           success: false,
           message: 'Incorrect flag or answer. Review the hint and inspect the simulation environment.',

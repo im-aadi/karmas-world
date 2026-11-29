@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from 'node:crypto'
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 import argon2 from 'argon2'
 import { Router, type Request, type Response, type NextFunction } from 'express'
 import { rateLimit } from 'express-rate-limit'
@@ -24,11 +24,19 @@ async function issueAccountToken(prisma: PrismaClient, userId: string, purpose: 
   return token
 }
 
+function timingSafeEqualStrings(a?: string, b?: string): boolean {
+  if (!a || !b) return false
+  const bufA = Buffer.from(a, 'utf8')
+  const bufB = Buffer.from(b, 'utf8')
+  if (bufA.length !== bufB.length) return false
+  return timingSafeEqual(bufA, bufB)
+}
+
 export function csrfGuard(req: Request, res: Response, next: NextFunction) {
   const origin = req.get('origin')
   if (origin && !req.app.locals.isAllowedOrigin?.(origin)) return res.status(403).json({ error: 'Request origin is not allowed.' })
   const token = req.get('x-csrf-token')
-  if (!req.session.csrfToken || token !== req.session.csrfToken) return res.status(403).json({ error: 'A valid CSRF token is required.' })
+  if (!req.session.csrfToken || !timingSafeEqualStrings(token, req.session.csrfToken)) return res.status(403).json({ error: 'A valid CSRF token is required.' })
   next()
 }
 

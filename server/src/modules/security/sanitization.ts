@@ -12,7 +12,13 @@ const EVENT_HANDLER_REGEX = /\s+on[a-z]+\s*=\s*(['\"][^'\"]*['\"]|[^\s>]+)/gi
  */
 export function stripHtml(input: string): string {
   if (typeof input !== 'string') return ''
-  return input.replace(/<[^>]*>/g, '').trim()
+  let prev = ''
+  let current = input
+  while (prev !== current) {
+    prev = current
+    current = current.replace(/<[^>]*>/g, '')
+  }
+  return current.trim()
 }
 
 /**
@@ -20,12 +26,17 @@ export function stripHtml(input: string): string {
  */
 export function sanitizeUserInput(input: string): string {
   if (typeof input !== 'string') return ''
-  return input
-    .replace(DANGEROUS_BLOCKS_REGEX, '')
-    .replace(DANGEROUS_TAGS_REGEX, '')
-    .replace(EVENT_HANDLER_REGEX, '')
-    .replace(/(href|src)\s*=\s*['"]\s*javascript:[^'"]*['"]/gi, '$1="#"')
-    .trim()
+  let prev = ''
+  let clean = input
+  while (prev !== clean) {
+    prev = clean
+    clean = clean
+      .replace(DANGEROUS_BLOCKS_REGEX, '')
+      .replace(DANGEROUS_TAGS_REGEX, '')
+      .replace(EVENT_HANDLER_REGEX, '')
+      .replace(/(href|src)\s*=\s*(['"]?)\s*(javascript|vbscript|data(?!\s*:\s*image)):[^'"\s>]*\2/gi, '$1="#"')
+  }
+  return clean.trim()
 }
 
 /**

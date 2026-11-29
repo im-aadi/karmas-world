@@ -29,17 +29,21 @@ export function escapeHtml(input: string): string {
 export function sanitizeHtml(dirtyHtml: string): string {
   if (typeof dirtyHtml !== 'string') return ''
 
-  // 1. Strip blacklisted executable tags AND their inner contents
-  let clean = dirtyHtml.replace(DANGEROUS_BLOCKS, '')
+  let prev = ''
+  let clean = dirtyHtml
 
-  // 2. Strip any remaining dangerous opening/closing or self-closing tags
-  clean = clean.replace(DANGEROUS_TAGS, '')
-
-  // 3. Strip inline event handlers (onclick, onerror, onload, onmouseover, etc.)
-  clean = clean.replace(EVENT_HANDLER_ATTRS, '')
-
-  // 4. Neutralize javascript: or vbscript: in href or src attributes
-  clean = clean.replace(/(href|src)\s*=\s*['"]\s*(javascript|vbscript):[^'"]*['"]/gi, '$1="#"')
+  // Iteratively strip until reaching a fixed point (prevents nested tag evasion)
+  while (prev !== clean) {
+    prev = clean
+    // 1. Strip blacklisted executable tags AND their inner contents
+    clean = clean.replace(DANGEROUS_BLOCKS, '')
+    // 2. Strip any remaining dangerous opening/closing or self-closing tags
+    clean = clean.replace(DANGEROUS_TAGS, '')
+    // 3. Strip inline event handlers (onclick, onerror, onload, onmouseover, etc.)
+    clean = clean.replace(EVENT_HANDLER_ATTRS, '')
+    // 4. Neutralize javascript:, vbscript:, or unsafe data: in href or src attributes (quoted or unquoted)
+    clean = clean.replace(/(href|src)\s*=\s*(['"]?)\s*(javascript|vbscript|data(?!\s*:\s*image)):[^'"\s>]*\2/gi, '$1="#"')
+  }
 
   return clean
 }
@@ -74,5 +78,11 @@ export function isSafeUrl(url: string): boolean {
  */
 export function stripHtml(text: string): string {
   if (typeof text !== 'string') return ''
-  return text.replace(/<[^>]*>/g, '').trim()
+  let prev = ''
+  let current = text
+  while (prev !== current) {
+    prev = current
+    current = current.replace(/<[^>]*>/g, '')
+  }
+  return current.trim()
 }

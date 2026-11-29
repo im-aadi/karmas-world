@@ -416,6 +416,9 @@ export function adminRouter(prisma: PrismaClient) {
       await prisma.course.delete({ where: { id: courseId } })
       res.json({ success: true, message: 'Course removed successfully.' })
     } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2003') {
+        return res.status(400).json({ error: 'Cannot delete course with active enrollments or progress records.' })
+      }
       next(error)
     }
   })

@@ -53,6 +53,14 @@ describe('Phase 11: Frontend Security Hardening & XSS Mitigation Suite', () => {
       const result = sanitizeHtml(safeMarkup)
       expect(result).toBe(safeMarkup)
     })
+
+    it('neutralizes unquoted javascript/data protocols and nested evasion tags', () => {
+      const evasion = '<a href=javascript:alert(1)>Unquoted</a><<SCRIPT>alert(2)//<</SCRIPT>'
+      const result = sanitizeHtml(evasion)
+      expect(result).not.toContain('javascript:')
+      expect(result).not.toContain('<script')
+      expect(result).not.toContain('<SCRIPT')
+    })
   })
 
   describe('HTML Escaping (escapeHtml) & Plaintext Stripping (stripHtml)', () => {
@@ -64,9 +72,13 @@ describe('Phase 11: Frontend Security Hardening & XSS Mitigation Suite', () => {
       expect(escaped).not.toContain('>')
     })
 
-    it('removes all HTML tags with stripHtml', () => {
+    it('removes all HTML tags with stripHtml and prevents nested tag evasion', () => {
       const input = '<h2>Security Notice</h2><p>Never share your <b>password</b> or <code>OTP</code>.</p>'
       expect(stripHtml(input)).toBe('Security NoticeNever share your password or OTP.')
+
+      const nestedEvasion = '<<SCRIPT>alert("nested")//<</SCRIPT>Clean'
+      expect(stripHtml(nestedEvasion)).not.toContain('<SCRIPT>')
+      expect(stripHtml(nestedEvasion)).toContain('Clean')
     })
   })
 

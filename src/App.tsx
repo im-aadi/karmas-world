@@ -19,6 +19,8 @@ import { QuizCatalog } from './components/quizzes/QuizCatalog'
 import { LearningAcademy } from './components/LearningAcademy'
 import { CyberGames } from './components/CyberGames'
 import { RedVsBlueCtfArena } from './components/games/RedVsBlueCtfArena'
+import { CareerInterviewHub } from './components/CareerInterviewHub'
+import { CyberAiMentor } from './components/CyberAiMentor'
 import { PracticeLab } from './components/PracticeLab'
 import { StudentDashboard } from './components/StudentDashboard'
 import { CommunityCorner } from './components/CommunityCorner'
@@ -36,6 +38,7 @@ function parseHash(hash: string): string {
   if (raw === 'learn') return 'academy'
   if (raw === 'brief' || raw === 'news') return 'updates'
   if (raw === 'ctf' || raw === 'battleground') return 'arena'
+  if (raw === 'career' || raw === 'jobs' || raw === 'interview' || raw === 'interviews') return 'career'
   return raw
 }
 
@@ -185,7 +188,7 @@ function App() {
           </a>
           <span>/</span>
           <span style={{ textTransform: 'capitalize', color: '#eef2f0', fontWeight: 600 }}>
-            {currentView === 'catalog' ? 'Courses & Pathways' : currentView === 'dashboard' ? 'My Progress & Certifications' : currentView === 'academy' ? 'Learning Academy' : currentView === 'updates' ? 'Security Brief' : currentView === 'arena' ? 'Red vs Blue CTF Arena' : currentView}
+            {currentView === 'catalog' ? 'Courses & Pathways' : currentView === 'dashboard' ? 'My Progress & Certifications' : currentView === 'academy' ? 'Learning Academy' : currentView === 'updates' ? 'Security Brief' : currentView === 'arena' ? 'Red vs Blue CTF Arena' : currentView === 'career' ? 'Career & Technical Interview Hub' : currentView}
           </span>
         </div>
       )}
@@ -253,6 +256,10 @@ function App() {
 
       {currentView === 'arena' && (
         <RedVsBlueCtfArena />
+      )}
+
+      {currentView === 'career' && (
+        <CareerInterviewHub />
       )}
 
       {currentView === 'practice' && (
@@ -352,6 +359,7 @@ function App() {
         </div>
       </div>
     </footer>
+    <CyberAiMentor currentView={currentView} />
   </div>
 }
 

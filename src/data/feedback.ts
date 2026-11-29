@@ -85,6 +85,36 @@ export const defaultRoadmapItems: RoadmapItem[] = [
     votes: 0,
     link: '#arena',
     linkText: 'Enter Arena ↗'
+  },
+  {
+    id: 'rd-07',
+    title: 'OWASP Top 10 Live Web Vulnerability Sandbox',
+    category: 'feature',
+    description: 'Interactive XSS, Command Injection, SQLi, LFI & IDOR sandbox with live attack execution and patch toggles.',
+    status: 'Completed',
+    votes: 0,
+    link: '#visualizers',
+    linkText: 'Explore OWASP Lab ↗'
+  },
+  {
+    id: 'rd-08',
+    title: 'In-Browser AI Cyber Mentor & Socratic Copilot',
+    category: 'feature',
+    description: 'Context-aware interactive AI assistant providing step-by-step guidance, command breakdowns, and Socratic hints.',
+    status: 'Completed',
+    votes: 0,
+    link: '#home',
+    linkText: 'Open Copilot ↗'
+  },
+  {
+    id: 'rd-09',
+    title: 'Cybersecurity Career & Technical Interview Hub',
+    category: 'improvement',
+    description: '30+ real technical scenario questions with benchmark model answers, salary roadmaps, and resume ATS checklists.',
+    status: 'Completed',
+    votes: 0,
+    link: '#career',
+    linkText: 'Prepare for Jobs ↗'
   }
 ]
 

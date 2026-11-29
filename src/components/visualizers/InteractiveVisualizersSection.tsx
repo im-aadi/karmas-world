@@ -8,6 +8,7 @@ import {
   Code2,
   Terminal,
   Cpu,
+  Globe,
 } from 'lucide-react'
 import { OsiVisualizer } from './OsiVisualizer'
 import { NetworkTopologyBuilder } from './NetworkTopologyBuilder'
@@ -17,6 +18,7 @@ import { PhishingEmailInspector } from './PhishingEmailInspector'
 import { SecurityCodeSandbox } from './SecurityCodeSandbox'
 import { PcapNmapCliSandbox } from './PcapNmapCliSandbox'
 import { AssemblyReverseEngineeringPlayground } from './AssemblyReverseEngineeringPlayground'
+import { OwaspWebSecurityLab } from './OwaspWebSecurityLab'
 
 export type VisualizerTab =
   | 'OSI_PROTOCOLS'
@@ -27,6 +29,7 @@ export type VisualizerTab =
   | 'CODE_SANDBOX'
   | 'PCAP_NMAP_CLI'
   | 'ASSEMBLY_REVERSE'
+  | 'OWASP_WEB'
 
 export function InteractiveVisualizersSection() {
   const [activeTab, setActiveTab] = useState<VisualizerTab>('OSI_PROTOCOLS')
@@ -154,6 +157,19 @@ export function InteractiveVisualizersSection() {
               <span>x86 Decompiler & Patching</span>
             </div>
           </button>
+
+          <button
+            role="tab"
+            aria-selected={activeTab === 'OWASP_WEB'}
+            className={`vis-nav-btn ${activeTab === 'OWASP_WEB' ? 'active' : ''}`}
+            onClick={() => setActiveTab('OWASP_WEB')}
+          >
+            <Globe size={16} />
+            <div className="btn-text">
+              <strong>OWASP Web Lab</strong>
+              <span>XSS, SQLi & Injection</span>
+            </div>
+          </button>
         </div>
 
         {/* Active Visualizer Panel */}
@@ -166,6 +182,7 @@ export function InteractiveVisualizersSection() {
           {activeTab === 'CODE_SANDBOX' && <SecurityCodeSandbox />}
           {activeTab === 'PCAP_NMAP_CLI' && <PcapNmapCliSandbox />}
           {activeTab === 'ASSEMBLY_REVERSE' && <AssemblyReverseEngineeringPlayground />}
+          {activeTab === 'OWASP_WEB' && <OwaspWebSecurityLab />}
         </div>
       </div>
     </section>

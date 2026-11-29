@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import {
   ArrowUpRight,
   BookOpen,
+  Briefcase,
   ChevronDown,
   Gamepad2,
   Github,
@@ -37,6 +38,7 @@ const exploreLinks = [
   { label: 'My Progress', href: '#dashboard', viewKey: 'dashboard', icon: TrendingUp, desc: 'Tracker, stats & completion records' },
   { label: 'Security Briefs', href: '#updates', viewKey: 'updates', icon: Newspaper, desc: 'Threat advisories & patch updates' },
   { label: 'Community Hub', href: '#community', viewKey: 'community', icon: MessageSquare, desc: 'Discussion forums & peer knowledge' },
+  { label: 'Career & Interviews', href: '#career', viewKey: 'career', icon: Briefcase, desc: 'Technical questions, roadmaps & jobs' },
 ]
 
 type Props = {

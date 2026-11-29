@@ -4,10 +4,13 @@ import { defaultRoadmapItems } from '../src/data/feedback'
 import { PcapNmapCliSandbox } from '../src/components/visualizers/PcapNmapCliSandbox'
 import { AssemblyReverseEngineeringPlayground } from '../src/components/visualizers/AssemblyReverseEngineeringPlayground'
 import { RedVsBlueCtfArena } from '../src/components/games/RedVsBlueCtfArena'
+import { OwaspWebSecurityLab } from '../src/components/visualizers/OwaspWebSecurityLab'
+import { CyberAiMentor } from '../src/components/CyberAiMentor'
+import { CareerInterviewHub } from '../src/components/CareerInterviewHub'
 
 describe('Community Roadmap Completed Features Verification', () => {
   it('all roadmap items are marked as Completed with direct links', () => {
-    expect(defaultRoadmapItems.length).toBe(6)
+    expect(defaultRoadmapItems.length).toBe(9)
     defaultRoadmapItems.forEach((item) => {
       expect(item.status).toBe('Completed')
       expect(item.link).toBeDefined()
@@ -47,5 +50,35 @@ describe('Community Roadmap Completed Features Verification', () => {
     const blueTeamBtn = screen.getByText(/Blue Team \(Defense\)/i)
     fireEvent.click(blueTeamBtn)
     expect(screen.getByText(/Active Defensive Hardening Missions/i)).toBeDefined()
+  })
+
+  it('renders OwaspWebSecurityLab and executes exploits with defense toggling', () => {
+    render(<OwaspWebSecurityLab />)
+    expect(screen.getByText('OWASP Top 10 Live Vulnerability Sandbox')).toBeDefined()
+    expect(screen.getByText(/Cross-Site Scripting/i)).toBeDefined()
+
+    // Toggle patch defense mode
+    const patchBtn = screen.getByText(/VULNERABLE CODE/i)
+    fireEvent.click(patchBtn)
+    expect(screen.getByText(/SECURE CODE \(Patch Active\)/i)).toBeDefined()
+  })
+
+  it('renders CyberAiMentor and handles user interactions', () => {
+    render(<CyberAiMentor currentView="visualizers" />)
+    const openBtn = screen.getByLabelText('Open AI Cybersecurity Mentor')
+    fireEvent.click(openBtn)
+    expect(screen.getByText('Karma AI Copilot')).toBeDefined()
+    expect(screen.getByPlaceholderText(/Ask anything about security/i)).toBeDefined()
+  })
+
+  it('renders CareerInterviewHub and navigates role roadmaps and questions', () => {
+    render(<CareerInterviewHub />)
+    expect(screen.getByRole('heading', { level: 2, name: /Land Your Dream Job/i })).toBeDefined()
+    expect(screen.getByText(/Career Role Roadmaps & Salaries/i)).toBeDefined()
+
+    // Switch to Career Roles tab
+    const rolesBtn = screen.getByText(/Career Role Roadmaps & Salaries/i)
+    fireEvent.click(rolesBtn)
+    expect(screen.getByText(/SOC Analyst \(Tier 1 & Tier 2\)/i)).toBeDefined()
   })
 })

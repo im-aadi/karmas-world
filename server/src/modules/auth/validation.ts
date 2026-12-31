@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { lessonCounts } from '../progress/lessonCounts.js'
 
 export const registerSchema = z.object({
   displayName: z.string().trim().min(2).max(60),
@@ -50,6 +51,8 @@ export const loginSchema = z.object({
 }).strict()
 
 export const progressUpdateSchema = z.object({
-  courseId: z.enum(['foundations', 'network', 'web']),
-  lessonIndex: z.number().int().min(0).max(2),
-}).strict()
+  courseId: z.string().max(40),
+  lessonIndex: z.number().int().min(0),
+}).strict().refine(({ courseId, lessonIndex }) => lessonIndex < (lessonCounts.get(courseId) ?? 0), {
+  message: 'Choose a lesson that exists in the selected course.',
+})

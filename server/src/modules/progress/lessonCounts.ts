@@ -1,0 +1,28 @@
+// Keep the API independent of the browser lesson content. The catalog contract
+// test compares every ID and count here against the actual academy lessons.
+export const lessonCounts = new Map<string, number>([
+  ['foundations', 3],
+  ['network', 3],
+  ['web', 3],
+  ['course-comp-fund', 6],
+  ['course-networking', 6],
+  ['course-linux-fund', 6],
+  ['course-windows-fund', 6],
+  ['course-python-cyber', 6],
+  ['course-programming-fund', 6],
+  ['course-cryptography', 6],
+  ['course-ethical-hacking', 6],
+  ['course-pentesting', 6],
+  ['course-web-sec', 6],
+  ['course-owasp-top-10', 6],
+  ['course-osint', 6],
+  ['course-forensics', 6],
+  ['course-malware', 6],
+  ['course-soc-ops', 6],
+  ['course-siem-tools', 6],
+  ['course-incident-response', 6],
+  ['course-cloud-sec', 6],
+  ['course-net-sec', 6],
+  ['course-threat-intel', 6],
+  ['course-java', 12],
+])

@@ -75,9 +75,9 @@ karmas-world/
 | Phase | Milestone | Status |
 |---|---|---|
 | **Phase 1** | **Project Initialization (Monorepo, Tooling, CI, Shared, Standards)** | ✅ Complete |
-| **Phase 2** | **Frontend Development (Landing, Navigation, 20-Domain Catalog, Course Details, UI)** | ✅ Complete |
+| **Phase 2** | **Frontend Development (Landing, Navigation, Course Catalog, Course Details, UI)** | ✅ Complete |
 | **Phase 3** | **Database & Authentication (Prisma, PostgreSQL, Argon2id, Auth API, TOTP MFA)** | ✅ Complete |
-| **Phase 4** | **Learning Management System (20 Categories, Modules, Lessons, Enrollments, Bookmarks)** | ✅ Complete |
+| **Phase 4** | **Learning Management System (Course Categories, Modules, Lessons, Enrollments, Bookmarks)** | ✅ Complete |
 | **Phase 5** | **Cybersecurity Labs (Isolated Sandboxes, Linux, Net, Web, Crypto)** | ✅ Complete |
 | **Phase 6** | **Gamification (XP, Levels, Ranks, Streaks, Badges, Weekly Missions)** | ✅ Complete |
 | **Phase 7** | **Interactive Learning (OSI/TCP-IP Visualizers, Topologies, Monaco)** | ✅ Complete |
@@ -94,7 +94,7 @@ karmas-world/
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) v20+ or v22+
-- [pnpm](https://pnpm.io/) v9+ (or v11+)
+- [pnpm](https://pnpm.io/) v10 (used in CI)
 - [Docker Desktop](https://www.docker.com/) (for PostgreSQL and Mailpit)
 - [Git](https://git-scm.com/)
 
@@ -102,7 +102,7 @@ karmas-world/
 
 1. **Clone the repository:**
    ```powershell
-   git clone https://github.com/adityakashyap/karmas-world.git
+   git clone https://github.com/im-aadi/karmas-world.git
    cd karmas-world
    ```
 
@@ -125,6 +125,7 @@ karmas-world/
 
 5. **Generate Prisma client and apply database migrations:**
    ```powershell
+   pnpm --filter @karmas-world/api db:generate
    pnpm --filter @karmas-world/api db:deploy
    ```
 
@@ -147,19 +148,19 @@ Run all test suites and builds locally before committing:
 # Build shared package
 pnpm shared:build
 
-# Run frontend & shared tests (29 test files, 105 tests)
+# Run frontend & shared tests
 pnpm test
 
 # Build frontend production bundle
 pnpm build
 
-# Run backend API tests (18 test files, 117 tests)
+# Run backend API tests
 pnpm api:test
 
 # Build backend API
 pnpm api:build
 
-# Run all tests (47 suites, 222 tests) and build all workspaces
+# Run all tests and build all workspaces
 pnpm test:all
 pnpm build:all
 ```

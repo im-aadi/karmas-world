@@ -2,7 +2,9 @@ import { useState, useMemo } from 'react'
 import { Search, Filter, BookOpen, Clock, Award, ArrowRight, Layers, X, Sparkles } from 'lucide-react'
 import { catalogCourses, type CatalogCourse } from '../data/catalog'
 import { CourseDetailsModal } from './CourseDetailsModal'
-import { CYBERSECURITY_CATEGORIES, CATEGORY_DETAILS } from '../../packages/shared/src/index'
+import { CATEGORY_DETAILS } from '../../packages/shared/src/index'
+
+const categories = [...new Set(catalogCourses.map(course => course.category))]
 
 interface Props {
   onStartCourse?: (course: CatalogCourse) => void
@@ -70,7 +72,7 @@ export function CourseCatalog({ onStartCourse }: Props) {
         <div className="section-head">
           <div>
             <div className="eyebrow">
-              <span className="eyebrow-line" /> 20 CYBERSECURITY DOMAINS
+              <span className="eyebrow-line" /> {categories.length} CYBERSECURITY DOMAINS
             </div>
             <h2>
               Structured Courses.<br />
@@ -89,7 +91,7 @@ export function CourseCatalog({ onStartCourse }: Props) {
             <input
               type="text"
               className="catalog-search-input"
-              placeholder="Search 20 cybersecurity courses, skills, or topics..."
+              placeholder={`Search ${catalogCourses.length} cybersecurity courses, skills, or topics...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               aria-label="Search courses"
@@ -129,12 +131,11 @@ export function CourseCatalog({ onStartCourse }: Props) {
                 className="filter-select"
               >
                 <option value="ALL">All Categories</option>
-                {CYBERSECURITY_CATEGORIES.map((catKey) => (
+                {categories.map((catKey) => (
                   <option key={catKey} value={catKey}>
                     {CATEGORY_DETAILS[catKey]?.name ?? catKey}
                   </option>
                 ))}
-                <option value="java">{CATEGORY_DETAILS['java']?.name ?? 'Java'}</option>
               </select>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ExternalLink, Github, Globe2, Linkedin, Mail, MessageSquare, Radio, Shield, ShieldCheck, Sparkles, TerminalSquare } from 'lucide-react'
 import { Header } from './components/Header'
 import { AccountDialog } from './components/AccountDialog'
@@ -11,25 +11,25 @@ import { clearAccountLearningProgress, setProgressAccountId } from './data/progr
 import { clearPrivateReflections } from './data/reflections'
 import { PathCard } from './components/PathCard'
 import { learningPaths } from './data/paths'
-import { CourseCatalog } from './components/CourseCatalog'
 import type { CatalogCourse } from './data/catalog'
-import { LabCatalog } from './components/labs/LabCatalog'
-import { InteractiveVisualizersSection } from './components/visualizers/InteractiveVisualizersSection'
-import { QuizCatalog } from './components/quizzes/QuizCatalog'
-import { LearningAcademy } from './components/LearningAcademy'
-import { CyberGames } from './components/CyberGames'
-import { RedVsBlueCtfArena } from './components/games/RedVsBlueCtfArena'
-import { CareerInterviewHub } from './components/CareerInterviewHub'
 import { CyberAiMentor } from './components/CyberAiMentor'
-import { PracticeLab } from './components/PracticeLab'
-import { StudentDashboard } from './components/StudentDashboard'
-import { CommunityCorner } from './components/CommunityCorner'
-import { SecurityBrief } from './components/SecurityBrief'
-import { AdminOverview } from './components/AdminOverview'
-import { AdminLoginGateway } from './components/admin/AdminLoginGateway'
-import { Glossary } from './components/Glossary'
-import { FeedbackSection } from './components/FeedbackSection'
-import { downloadLearnerData } from './data/learnerExport'
+
+const CourseCatalog = lazy(() => import('./components/CourseCatalog').then(m => ({ default: m.CourseCatalog })))
+const LabCatalog = lazy(() => import('./components/labs/LabCatalog').then(m => ({ default: m.LabCatalog })))
+const InteractiveVisualizersSection = lazy(() => import('./components/visualizers/InteractiveVisualizersSection').then(m => ({ default: m.InteractiveVisualizersSection })))
+const QuizCatalog = lazy(() => import('./components/quizzes/QuizCatalog').then(m => ({ default: m.QuizCatalog })))
+const LearningAcademy = lazy(() => import('./components/LearningAcademy').then(m => ({ default: m.LearningAcademy })))
+const CyberGames = lazy(() => import('./components/CyberGames').then(m => ({ default: m.CyberGames })))
+const RedVsBlueCtfArena = lazy(() => import('./components/games/RedVsBlueCtfArena').then(m => ({ default: m.RedVsBlueCtfArena })))
+const CareerInterviewHub = lazy(() => import('./components/CareerInterviewHub').then(m => ({ default: m.CareerInterviewHub })))
+const PracticeLab = lazy(() => import('./components/PracticeLab').then(m => ({ default: m.PracticeLab })))
+const StudentDashboard = lazy(() => import('./components/StudentDashboard').then(m => ({ default: m.StudentDashboard })))
+const CommunityCorner = lazy(() => import('./components/CommunityCorner').then(m => ({ default: m.CommunityCorner })))
+const SecurityBrief = lazy(() => import('./components/SecurityBrief').then(m => ({ default: m.SecurityBrief })))
+const AdminOverview = lazy(() => import('./components/AdminOverview').then(m => ({ default: m.AdminOverview })))
+const AdminLoginGateway = lazy(() => import('./components/admin/AdminLoginGateway').then(m => ({ default: m.AdminLoginGateway })))
+const Glossary = lazy(() => import('./components/Glossary').then(m => ({ default: m.Glossary })))
+const FeedbackSection = lazy(() => import('./components/FeedbackSection').then(m => ({ default: m.FeedbackSection })))
 
 function parseHash(hash: string): string {
   const raw = hash.replace(/^#\/?/, '').trim().toLowerCase()
@@ -218,80 +218,85 @@ function App() {
         </>
       )}
 
-      {currentView === 'catalog' && (
-        <CourseCatalog onStartCourse={handleStartCatalogCourse} />
-      )}
+      <Suspense fallback={<p className="wrap" role="status">Loading…</p>}>
+        {currentView === 'catalog' && (
+          <CourseCatalog onStartCourse={handleStartCatalogCourse} />
+        )}
 
-      {currentView === 'labs' && (
-        <LabCatalog csrfToken={csrfToken} />
-      )}
+        {currentView === 'labs' && (
+          <LabCatalog csrfToken={csrfToken} />
+        )}
 
-      {currentView === 'visualizers' && (
-        <InteractiveVisualizersSection />
-      )}
+        {currentView === 'visualizers' && (
+          <InteractiveVisualizersSection />
+        )}
 
-      {currentView === 'quizzes' && (
-        <QuizCatalog csrfToken={csrfToken} />
-      )}
+        {currentView === 'quizzes' && (
+          <QuizCatalog csrfToken={csrfToken} />
+        )}
 
-      {currentView === 'dashboard' && (
-        <StudentDashboard displayName={account?.displayName} signedIn={Boolean(account)} csrfToken={csrfToken} onSignIn={() => setAccountMode('login')} onExport={() => downloadLearnerData(account)} />
-      )}
+        {currentView === 'dashboard' && (
+          <StudentDashboard displayName={account?.displayName} signedIn={Boolean(account)} csrfToken={csrfToken} onSignIn={() => setAccountMode('login')} onExport={async () => {
+            const { downloadLearnerData } = await import('./data/learnerExport')
+            await downloadLearnerData(account)
+          }} />
+        )}
 
-      {currentView === 'academy' && (
-        <LearningAcademy accountId={account?.id ?? null} csrfToken={csrfToken} lessonRequest={lessonRequest} />
-      )}
+        {currentView === 'academy' && (
+          <LearningAcademy accountId={account?.id ?? null} csrfToken={csrfToken} lessonRequest={lessonRequest} />
+        )}
 
-      {currentView === 'glossary' && (
-        <Glossary onOpenLesson={(courseId, lessonIndex) => {
-          setLessonRequest({ courseId, lessonIndex })
-          setCurrentView('academy')
-          window.location.hash = '#academy'
-        }} />
-      )}
+        {currentView === 'glossary' && (
+          <Glossary onOpenLesson={(courseId, lessonIndex) => {
+            setLessonRequest({ courseId, lessonIndex })
+            setCurrentView('academy')
+            window.location.hash = '#academy'
+          }} />
+        )}
 
-      {currentView === 'games' && (
-        <CyberGames />
-      )}
+        {currentView === 'games' && (
+          <CyberGames />
+        )}
 
-      {currentView === 'arena' && (
-        <RedVsBlueCtfArena />
-      )}
+        {currentView === 'arena' && (
+          <RedVsBlueCtfArena />
+        )}
 
-      {currentView === 'career' && (
-        <CareerInterviewHub />
-      )}
+        {currentView === 'career' && (
+          <CareerInterviewHub />
+        )}
 
-      {currentView === 'practice' && (
-        <PracticeLab />
-      )}
+        {currentView === 'practice' && (
+          <PracticeLab />
+        )}
 
-      {currentView === 'updates' && (
-        <SecurityBrief />
-      )}
+        {currentView === 'updates' && (
+          <SecurityBrief />
+        )}
 
-      {currentView === 'community' && (
-        <CommunityCorner accountId={account?.id ?? null} role={account?.role ?? null} csrfToken={csrfToken} onSignIn={() => setAccountMode('login')} />
-      )}
+        {currentView === 'community' && (
+          <CommunityCorner accountId={account?.id ?? null} role={account?.role ?? null} csrfToken={csrfToken} onSignIn={() => setAccountMode('login')} />
+        )}
 
-      {currentView === 'feedback' && (
-        <FeedbackSection account={account} />
-      )}
+        {currentView === 'feedback' && (
+          <FeedbackSection account={account} />
+        )}
 
-      {currentView === 'admin' && (
-        account?.role === 'ADMIN' ? (
-          <AdminOverview csrfToken={csrfToken} />
-        ) : (
-          <AdminLoginGateway
-            account={account}
-            onLogin={() => setAccountMode('login')}
-            onRegister={() => setAccountMode('register')}
-            onEnterAdmin={(adminUser) => {
-              void handleAuthenticated(adminUser, csrfToken || 'admin-local-token')
-            }}
-          />
-        )
-      )}
+        {currentView === 'admin' && (
+          account?.role === 'ADMIN' ? (
+            <AdminOverview csrfToken={csrfToken} />
+          ) : (
+            <AdminLoginGateway
+              account={account}
+              onLogin={() => setAccountMode('login')}
+              onRegister={() => setAccountMode('register')}
+              onEnterAdmin={(adminUser) => {
+                void handleAuthenticated(adminUser, csrfToken || 'admin-local-token')
+              }}
+            />
+          )
+        )}
+      </Suspense>
     </main>
     <footer className="footer wrap">
       <div className="footer-main">

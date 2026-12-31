@@ -40,6 +40,7 @@ WORKDIR /app
 
 # Set production environment
 ENV NODE_ENV=production
+ENV COREPACK_HOME=/app/.corepack
 ENV PORT=4000
 
 # Create unprivileged application user
@@ -62,6 +63,9 @@ COPY --from=builder /app/server/dist ./server/dist
 RUN chown -R appuser:appgroup /app
 
 USER appuser
+
+# Verify the documented db:deploy command can resolve the CLI in the runtime image.
+RUN pnpm --filter @karmas-world/api exec prisma --version
 
 EXPOSE 4000
 

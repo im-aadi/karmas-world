@@ -8,6 +8,19 @@ describe('API input contracts', () => {
     expect(registerSchema.safeParse({ displayName: 'A learner', email: 'learner@example.com', password: 'short' }).success).toBe(false)
   })
 
+  it('accepts catalog lessons up to each course’s last index', () => {
+    const valid = (courseId: string, lessonIndex: number) =>
+      progressUpdateSchema.safeParse({ courseId, lessonIndex }).success
+
+    expect(valid('course-networking', 5)).toBe(true)
+    expect(valid('course-networking', 6)).toBe(false)
+    expect(valid('course-java', 11)).toBe(true)
+    expect(valid('course-java', 12)).toBe(false)
+    expect(valid('course-java', -1)).toBe(false)
+    expect(valid('course-java', 1.5)).toBe(false)
+    expect(valid('course-unknown', 0)).toBe(false)
+  })
+
   it('rejects progress for unknown paths or lesson indexes', () => {
     expect(progressUpdateSchema.safeParse({ courseId: 'foundations', lessonIndex: 2 }).success).toBe(true)
     expect(progressUpdateSchema.safeParse({ courseId: 'foundations', lessonIndex: 3 }).success).toBe(false)

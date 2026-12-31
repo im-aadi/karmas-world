@@ -1,13 +1,26 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
+import { lessonCounts } from '../server/src/modules/progress/lessonCounts'
+import { getAllCourses } from '../src/data/courses'
+import { catalogCourses } from '../src/data/catalog'
 import { CourseCatalog } from '../src/components/CourseCatalog'
+
+it('keeps API progress limits in sync with every academy course', () => {
+  const courses = getAllCourses()
+  expect(lessonCounts.size).toBe(courses.length)
+  expect(new Set(courses.map(course => course.id)).size).toBe(courses.length)
+  for (const course of courses) {
+    expect(course.lessons.length).toBeGreaterThan(0)
+    expect(lessonCounts.get(course.id), course.id).toBe(course.lessons.length)
+  }
+})
 
 describe('CourseCatalog component', () => {
   it('renders the course catalog section with title and search bar', () => {
     render(<CourseCatalog />)
 
     expect(screen.getByRole('heading', { name: /structured courses/i })).toBeInTheDocument()
-    expect(screen.getByPlaceholderText(/search 20 cybersecurity courses/i)).toBeInTheDocument()
+    expect(screen.getByPlaceholderText(`Search ${catalogCourses.length} cybersecurity courses, skills, or topics...`)).toBeInTheDocument()
     expect(screen.getByText(/showing/i)).toBeInTheDocument()
     expect(screen.getByText(/of \d+ courses/i)).toBeInTheDocument()
   })
@@ -25,7 +38,7 @@ describe('CourseCatalog component', () => {
   it('filters courses by text search query', () => {
     render(<CourseCatalog />)
 
-    const searchInput = screen.getByPlaceholderText(/search 20 cybersecurity courses/i)
+    const searchInput = screen.getByPlaceholderText(`Search ${catalogCourses.length} cybersecurity courses, skills, or topics...`)
     fireEvent.change(searchInput, { target: { value: 'Python' } })
 
     expect(screen.getByText(/Python for Cybersecurity & Automation/i)).toBeInTheDocument()

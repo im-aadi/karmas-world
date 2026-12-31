@@ -14,7 +14,7 @@ import {
   History,
   Shield,
 } from 'lucide-react'
-import { courses } from '../data/courses'
+import { getAllCourses } from '../data/courses'
 import { learningProgressEvent, readLearningProgress, type LearningProgress } from '../data/progress'
 import { LeaderboardPanel } from './LeaderboardPanel'
 import {
@@ -26,6 +26,9 @@ import {
 } from '../data/gamificationClient'
 import { WeeklyChallengesCard } from './gamification/WeeklyChallengesCard'
 import { AchievementsModal } from './gamification/AchievementsModal'
+
+const courses = getAllCourses()
+const totalLessons = courses.reduce((sum, course) => sum + course.lessons.length, 0)
 
 const roadmap = [
   { number: '01', title: 'Build your foundations', description: 'Learn security principles, safe account habits, and how to think about risk.', skills: 'SECURITY BASICS · NETWORKING · PRIVACY' },
@@ -94,11 +97,15 @@ export function StudentDashboard({
     }
   }, [])
 
-  const totalLessons = courses.reduce((sum, course) => sum + course.lessons.length, 0)
-  const completedLessons = courses.reduce((sum, course) => sum + (progress[course.id]?.length ?? 0), 0)
-  const activePaths = courses.filter((course) => (progress[course.id]?.length ?? 0) > 0).length
+  const paths = courses.map(course => {
+    const completed = new Set(progress[course.id] ?? [])
+    const count = course.lessons.filter((_, index) => completed.has(index)).length
+    return { course, count, earned: count > 0 && count === course.lessons.length }
+  })
+  const completedLessons = paths.reduce((sum, path) => sum + path.count, 0)
+  const activePaths = paths.filter(path => path.count > 0).length
   const percentage = Math.round((completedLessons / totalLessons) * 100)
-  const earnedCertificates = courses.filter((course) => (progress[course.id] ?? []).length >= course.lessons.length)
+  const earnedCertificates = paths.filter(path => path.earned).map(path => path.course)
 
   function printCertificates() {
     document.body.classList.add('printing-certificate')
@@ -359,9 +366,7 @@ export function StudentDashboard({
         </div>
 
         <div className="certificate-grid">
-          {courses.map((course) => {
-            const earned = earnedCertificates.some((item) => item.id === course.id)
-            const count = Math.min(progress[course.id]?.length ?? 0, course.lessons.length)
+          {paths.map(({ course, earned, count }) => {
             return (
               <article className={`certificate-card ${earned ? 'earned' : ''}`} key={course.id}>
                 <span className="certificate-icon">

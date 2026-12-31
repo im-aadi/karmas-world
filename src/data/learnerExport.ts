@@ -1,4 +1,4 @@
-import { courses } from './courses'
+import { getAllCourses } from './courses'
 import { readLearningProgress, type LearningProgress } from './progress'
 import { readPrivateReflections } from './reflections'
 import type { LearnerAccount } from './account'
@@ -19,14 +19,14 @@ export function buildLocalLearningExport(progress: LearningProgress, privateRefl
     exportedAt: new Date().toISOString(),
     account: accountData?.account ?? (account ? { displayName: account.displayName, email: account.email } : null),
     leaderboardParticipation: accountData?.leaderboardParticipation ?? null,
-    learningPaths: courses.map(course => {
+    learningPaths: getAllCourses().map(course => {
       const completed = new Set(progress[course.id] ?? [])
       return {
         courseId: course.id,
         title: course.title,
         completedLessons: course.lessons.flatMap((lesson, lessonIndex) => completed.has(lessonIndex) ? [{ lessonIndex, title: lesson.title }] : []),
         totalLessons: course.lessons.length,
-        isComplete: course.lessons.every((_lesson, lessonIndex) => completed.has(lessonIndex)),
+        isComplete: course.lessons.length > 0 && course.lessons.every((_lesson, lessonIndex) => completed.has(lessonIndex)),
       }
     }),
     privateReflections,
